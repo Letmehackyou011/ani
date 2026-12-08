@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10211f">
+  <title>ABCDE Bank | Chat banking</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="messenger" id="messenger" data-view="chat">
+    <aside class="inbox" aria-labelledby="inbox-title">
+      <header class="inbox-header">
+        <div class="brand"><span class="avatar" aria-hidden="true">A</span> ABCDE Bank</div>
+        <span class="demo">DEMO</span>
+      </header>
+      <div class="inbox-content">
+        <h1 id="inbox-title">Chats</h1>
+        <button id="open-chat" class="chat-row" type="button">
+          <span class="avatar" aria-hidden="true">A</span>
+          <span><strong>Banking assistant</strong><small id="chat-preview"></small></span>
+        </button>
+      </div>
+      <div class="inbox-footer">
+        <strong id="sidebar-profile">Account</strong>
+        <button id="sidebar-switch" type="button">Choose a account</button>
+      </div>
+    </aside>
+
+    <section class="conversation" aria-labelledby="chat-title">
+      <header class="chat-header">
+        <button id="back" class="icon-button mobile-back" type="button" aria-label="Back to chats">&#8592;</button>
+        <span class="avatar" aria-hidden="true">A</span>
+        <div class="chat-heading"><h2 id="chat-title">ABCDE Bank</h2><p id="chat-subtitle">ABCDE Bank &middot; Demo</p></div>
+        <button id="search" class="icon-button search-icon" type="button" aria-label="Search conversation"></button>
+        <button id="open-settings" class="icon-button" type="button" aria-label="Conversation options">&#8942;</button>
+      </header>
+
+      <form id="find-bar" hidden><label class="sr-only" for="find-text">Find a message</label><input id="find-text" type="search" placeholder="Find a message"><span id="find-count" role="status"></span><button type="submit">Next</button><button type="button" id="find-close">Close</button></form>
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversation"></div>
+      <p class="status" id="status" role="status" hidden></p>
+
+      <form id="composer" class="composer">
+        <button id="open-attachment" class="icon-button attach-button" type="button" aria-label="Attach a sample image">+</button>
+        <label class="sr-only" for="message">Message</label>
+        <input id="message" placeholder="Type a message" maxlength="160" autocomplete="off">
+        <button id="suggestions" aria-haspopup="dialog" type="button">Suggestions &#9662;</button>
+        <button id="send" type="submit" aria-label="Send message"><span aria-hidden="true">&#10148;</span></button>
+      </form>
+    </section>
+
+    <dialog id="service-dialog" aria-labelledby="service-title">
+      <header><h2 id="service-title">Choose a service</h2><button class="icon-button" data-close type="button" aria-label="Close service list">&times;</button></header>
+      <div id="service-options" class="sheet-options"></div>
+    </dialog>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <header><h2 id="settings-title">Conversation options</h2><button class="icon-button" data-close type="button" aria-label="Close conversation options">&times;</button></header>
+      <div class="sheet-options">
+        <button id="switch" type="button">Choose a account</button>
+        <button id="reset" type="button">New conversation</button>
+      </div>
+    </dialog>
+
+    <dialog id="attachment-dialog" aria-labelledby="attachment-title">
+      <header><h2 id="attachment-title">Image</h2><button class="icon-button" data-close type="button" aria-label="Close attachment">&times;</button></header>
+      <div class="attachment-body">
+        <p>Select a JPEG, PNG, or WebP image. Compression happens in your browser.</p>
+        <label class="sr-only" for="attachment">Sample image file</label>
+        <input id="attachment" type="file" accept="image/jpeg,image/png,image/webp">
+        <p id="attachment-status" role="status"></p>
+        <a id="attachment-download" class="report" download="demo-image.jpg" hidden>Download compressed image</a>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>
